@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: hsl(225, 50%, 67%);
+}
+
+#frame {
+    font-family: Arial, sans-serif;
+    background-color: hsl(0, 0%, 15%);
+    border-radius: 15px;
+    max-width: 640px;
+    overflow: hidden;
+}
+
+#display {
+    width: 100%;
+    height: 50px;
+    padding: 20px;
+    color: white;
+    font-size: 2.7rem;
+    text-align: left;
+    line-height: 50px;
+    border: none;
+    background-color: hsl(0, 0%, 20%);
+}
+
+#backspace {
+    font-size: 2.3rem;
+}
+
+.operators, .numbers, .actions {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.operators {
+    flex: 5;
+}
+
+.numbers {
+    flex: 3;
+}
+
+.actions {
+    flex: 1;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+    border: none;
+    background-color: hsl(0, 0%, 30%);
+    color: white;
+    font-size: 1.7rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: hsl(0, 0%, 40%);
+}
+
+button:active {
+    background-color: hsl(0, 0%, 50%);
+}
+
+.operators > * {
+    background-color: hsl(265, 94%, 50%);
+}
+
+.operators > *:hover {
+    background-color: hsl(265, 94%, 60%);
+}
+
+.operators > *:active {
+    background-color: hsl(265, 94%, 70%);
+}

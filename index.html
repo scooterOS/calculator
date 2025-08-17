@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="calculator.js" defer></script>
+</head>
+<body>
+    <div id="frame" class="row">
+        <div id="display">
+            <!--Calculator output goes here-->
+        </div>
+        <div id="keypad" class="row">
+            <div class="operators row">
+                <button class="symbol" title="add">+</button>
+                <button class="symbol" title="subtract">‒</button>
+                <button class="symbol" title="multiply">*</button>
+                <button class="symbol" title="divide">/</button>
+                <button class="symbol" title="modulo">%</button>
+                <button class="symbol" title="exponent">^</button>
+                <button class="symbol" title="square-root">√</button>
+                <button class="symbol" title="open-bracket">(</button>
+                <button class="symbol" title="close-bracket">)</button>          
+                <button class="symbol" title="factorial">!</button>
+                <button class="symbol" title="yield">⇒</button>
+                <button class="symbol" title="variable">X</button>
+                <button class="symbol" title="variable">Y</button>
+                <button class="symbol" title="variable">Z</button>
+            </div>
+            <div class="numbers row">
+                <button class="symbol">1</button>
+                <button class="symbol">2</button>
+                <button class="symbol">3</button>
+                <button class="symbol">4</button>
+                <button class="symbol">5</button>
+                <button class="symbol">6</button>
+                <button class="symbol">7</button>
+                <button class="symbol">8</button>
+                <button class="symbol">9</button>
+                <button class="symbol">0</button>
+                <button class="symbol">.</button>
+                <button class="symbol">-</button>
+            </div>
+            <div class="actions row">
+                <button id="clear" title="clear">C</button>
+                <button id="mem-clear" title="memory clear">MC</button>
+                <button id="recall" title="recall">R</button>
+                <button id="backspace" title="backspace">⌫</button>
+                <button id="2nd" title="second button functions">2nd</button>
+                <button id="solve" title="solve">=</button>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
