@@ -15,16 +15,6 @@ class Calculator {
         this.closeCount = 0
         this.isSolving = false;
         this.isError = false;
-
-        this.solve = pipe(
-            parenthesisOp, 
-            factorialOp,
-            negateOp,
-            exponentOp,
-            multiplyOp,
-            additionOp,
-            verifyAns
-        )
     }
 
     clear() {
@@ -33,7 +23,7 @@ class Calculator {
     }
 
     clearMemory() {
-        this.history.clear();
+        this.history = [];
         this.X = 0;
         this.Y = 0;
         this.Z = 0;
@@ -65,7 +55,8 @@ class Calculator {
         this.isSolving = true;
         try {
             const eqStr = this.display.textContent.replaceAll(' ', '').replaceAll('\n', '');
-            const ansStr = this.solve(tokenize(this, eqStr));
+            const ansStr = this.verifyAns(solve(tokenize(this, eqStr)));
+            console.log(ansStr);
 
             if (ansStr) {
                 this.display.textContent = ansStr;
@@ -77,6 +68,33 @@ class Calculator {
             this.isError = true;            
         }
         this.isSolving = false;
+    }
+
+    verifyAns(answer) {
+
+        // CHECK FOR BAD TOKENS
+        if (answer.length > 2) throw Syntax_Error;
+        if (answer[0] == Infinity) throw Overflow_Error;
+        if (typeof answer[0] != "number") return null;
+
+        // ASSIGN VALUE TO VARIABLE IF FOUND
+        switch(answer[1]) {
+            case "X":
+                this.X = answer[0];
+                break;
+            case "Y":
+                this.Y = answer[0];
+                break;
+            case "Z":
+                this.Z = answer[0];
+                break;
+            case undefined:
+                break;
+            default:
+                throw Syntax_Error;
+        }
+        // RETURN ANSWER AS STRING
+        return "" + answer[0];
     }
 
     assignVar(varChar, val) {
@@ -119,8 +137,6 @@ function tokenize(calc, eqStr) {
     let temp = eqStr;
     let match;
 
-    console.log(temp);
-
     while (temp.length > 0) {
 
         // MATCH NUMBERS
@@ -143,8 +159,17 @@ function tokenize(calc, eqStr) {
             temp = temp.slice(match[0].length);
             continue;
         }
+        // MATCH YIELD STATEMENT
+        match = temp.match(/^⇒[XYZ]$/);
+
+        if (match) {
+
+            tokens.push(temp[temp.length - 1]);
+            temp = temp.slice(2);
+            continue;
+        }
         // MATCH SYMBOLS
-        if ("+‒*/%^√()!⟹-".includes(temp[0])) {
+        if ("+‒*/%^√()!-".includes(temp[0])) {
 
             tokens.push(temp[0]);
             temp = temp.slice(1);
@@ -159,13 +184,29 @@ function tokenize(calc, eqStr) {
         }
         throw Syntax_Error;
     }
-
     console.log(tokens);
+
     return tokens;
 }
 
+const solve = pipe(
+    parenthesisOp, 
+    factorialOp,
+    negateOp,
+    exponentOp,
+    multiplyOp,
+    additionOp
+);
+
 function parenthesisOp(tokens) {
 
+    for (let i = 0; i < tokens.length; i++) {
+
+        if (tokens[i] instanceof Array) {
+
+            tokens[i] = +solve(tokens[i]);
+        }
+    }
     return tokens;
 }
 
@@ -205,10 +246,9 @@ function negateOp(tokens) {
 
 function exponentOp(tokens) {
 
-    let i = 0;
     let product;
 
-    while (i < tokens.length - 1) {
+    for (let i = 0; i < tokens.length - 1;) {
 
         switch (tokens[i]) {
 
@@ -238,10 +278,20 @@ function exponentOp(tokens) {
 
 function multiplyOp(tokens) {
 
-    let i = 1;
+    // IMPLICIT MULTIPLICATION
+    for (let i = 0; i < tokens.length - 1;) {
+
+        if (typeof tokens[i] != "number" || typeof tokens[i + 1] != "number"){
+            i++;
+            continue;
+        }
+
+        tokens.splice(i, 2, tokens[i] * tokens[i + 1]);
+    }
+
     let product;
 
-    while (i < tokens.length - 1) {
+    for (let i = 1; i < tokens.length - 1;) {
 
         switch (tokens[i]) {
 
@@ -267,10 +317,9 @@ function multiplyOp(tokens) {
 
 function additionOp(tokens) {
     
-    let i = 1;
     let sum;
 
-    while (i < tokens.length - 1) {
+    for (let i = 1; i < tokens.length - 1;) {
 
             switch (tokens[i]) {
 
@@ -291,15 +340,6 @@ function additionOp(tokens) {
     return tokens;
 }
 
-function verifyAns(answer) {
-
-    if (answer.length > 1) throw Syntax_Error;
-    if (answer[0] === Infinity) throw Overflow_Error;
-
-    return typeof answer[0] == "number" ? "" + answer[0] : null;
-}
-
-
 function main() {
 
     // DEFINE CONSTANTS
@@ -307,6 +347,7 @@ function main() {
     const operatorsDiv = document.querySelector(".operators");
     const numbersDiv = document.querySelector(".numbers");
     const clearBtn = document.getElementById("clear");
+    const memClearBtn = document.getElementById("mem-clear");
     const solveBtn = document.getElementById("solve");
     const backspaceBtn = document.getElementById("backspace");
     const recallBtn = document.getElementById("recall");
@@ -315,6 +356,7 @@ function main() {
     operatorsDiv.addEventListener("click", (ev) => calc.appendToDisplay(ev));
     numbersDiv.addEventListener("click", (ev) => calc.appendToDisplay(ev));
     clearBtn.addEventListener("click", () => calc.clear());
+    memClearBtn.addEventListener("click", () => calc.clearMemory());
     solveBtn.addEventListener("click", () => calc.solveEq());
     backspaceBtn.addEventListener("click", () => calc.backspace());
     recallBtn.addEventListener("click", () => calc.recallEq());
